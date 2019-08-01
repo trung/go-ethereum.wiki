@@ -1,6 +1,6 @@
 # Introduction
 
-From version 1.4 geth has **_experimental_** support for pub/sub using subscriptions as defined in the JSON-RPC 2.0 specification. This allows clients to wait for events instead of polling for them.
+`geth` supports for pub/sub using subscriptions as defined in the JSON-RPC 2.0 specification. This allows clients to wait for events instead of polling for them.
 
 It works by subscribing to particular events. The node will return a subscription id. For each event that matches the subscription a notification with relevant data is send together with the subscription id.
 
@@ -33,7 +33,7 @@ Subscriptions are creates with a regular RPC call with `eth_subscribe` as method
 
 ### Example
 
-    >> {"id": 1, "method": "eth_subscribe", "params": ["newHeads", {"includeTransactions": true}]}
+    >> {"id": 1, "method": "eth_subscribe", "params": ["newHeads"]}
     << {"id": 1, "jsonrpc": "2.0", "result": "0x9cef478923ff08bf67fde6c64013158d"}
 
 ## Cancel subscription
